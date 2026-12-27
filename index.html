@@ -3,59 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#171c20" />
-  <title>Sandbox — Garry's Mod inspired</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Sandbox — Garry's Mod Inspired</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="game" id="game">
-    <canvas id="world" aria-label="Sandbox game world"></canvas>
-    <div class="world-vignette"></div>
-    <div class="topbar">
-      <a class="brand" href="#" aria-label="Sandbox home"><span class="brand-mark">g</span><span class="brand-copy"><strong>SANDBOX</strong><small>THE LITTLE WORLD</small></span></a>
-      <div class="session"><i></i><span>gm_construct</span><b>•</b><span>Singleplayer</span></div>
-      <div class="top-actions"><button class="icon-button" id="helpButton" title="Controls">?</button><button class="icon-button" id="resetButton" title="Reset world">↻</button></div>
-    </div>
-    <div class="location"><span class="location-line"></span><span>CONSTRUCT <b>/</b> OPEN YARD</span></div>
-    <div class="objective"><span class="objective-dot"></span><span>Make something ridiculous.</span></div>
-    <div class="crosshair" id="crosshair"><i></i><i></i></div>
-    <div class="bottom-left"><div class="tool-label"><span class="tool-icon" id="toolGlyph">⌖</span><div><small>ACTIVE TOOL</small><strong id="toolName">Physics Gun</strong></div></div><div class="health-row"><span class="health-icon">✚</span><div class="health-track"><i></i></div><b>100</b></div></div>
-    <div class="hotbar" id="hotbar">
-      <button class="slot selected" data-tool="physgun"><span class="slot-num">1</span><span class="slot-glyph">⌖</span><small>PHYSICS</small></button>
-      <button class="slot" data-tool="toolgun"><span class="slot-num">2</span><span class="slot-glyph">⌁</span><small>TOOL GUN</small></button>
-      <button class="slot" data-tool="camera"><span class="slot-num">3</span><span class="slot-glyph">▣</span><small>CAMERA</small></button>
-    </div>
-    <div class="controls-hint"><kbd>W A S D</kbd> MOVE <span>·</span> <kbd>DRAG</kbd> LOOK <span>·</span> <kbd>Q</kbd> SPAWN MENU</div>
-    <button class="spawn-trigger" id="spawnTrigger"><span class="trigger-key">Q</span><span>SPAWN MENU</span><span class="trigger-arrow">↗</span></button>
-    <div class="toast" id="toast" role="status"></div>
-    <section class="menu-backdrop" id="menuBackdrop" aria-hidden="true">
-      <div class="spawn-menu" role="dialog" aria-modal="true" aria-label="Spawn menu">
-        <header class="menu-header">
-          <div class="menu-title"><span class="menu-emblem">g</span><div><h1>SPAWN MENU</h1><p>Pick something. Make a mess.</p></div></div>
-          <div class="menu-header-right"><span class="spawn-count"><i></i><b id="spawnCount">0</b> props in world</span><button class="close-menu" id="closeMenu" aria-label="Close spawn menu">×</button></div>
-        </header>
-        <nav class="menu-tabs" id="menuTabs" aria-label="Spawn menu sections">
-          <button class="menu-tab active" data-tab="props"><span>▧</span> Props</button>
-          <button class="menu-tab" data-tab="entities"><span>◉</span> Entities</button>
-          <button class="menu-tab" data-tab="tools"><span>⌁</span> Tools</button>
-          <button class="menu-tab" data-tab="favorites"><span>☆</span> Favorites <span class="tab-count" id="favoriteCount">0</span></button>
+  <div id="game">
+    <canvas id="world"></canvas>
+    <div class="blackout" id="blackout"></div>
+
+    <section class="main-menu active" id="mainMenu">
+      <div class="menu-watermark">SANDBOX</div>
+      <div class="main-left">
+        <div class="gmod-logo"><span>g</span><b>SANDBOX</b></div>
+        <nav>
+          <button class="main-btn resume"><strong>RESUME GAME</strong><small>gm_construct</small></button>
+          <button class="main-btn" id="newGame"><strong>SINGLE PLAYER</strong><small>Start in the construct yard</small></button>
+          <button class="main-btn" id="multiplayer"><strong>MULTIPLAYER</strong><small>Host or join a server</small></button>
+          <button class="main-btn" id="options"><strong>OPTIONS</strong><small>Video, controls and player model</span></small></button>
+          <button class="main-btn" id="quit"><strong>QUIT</strong></button>
         </nav>
-        <div class="menu-body">
-          <aside class="menu-sidebar"><div class="sidebar-heading">BROWSE</div><div class="category-list" id="categoryList"></div><div class="sidebar-note"><span class="note-spark">✦</span><div><b>Sandbox rules</b><p>No limits. No objectives. Just vibes.</p></div></div></aside>
-          <div class="browser-panel">
-            <div class="browser-top"><div><div class="breadcrumb" id="breadcrumb">SPAWNLISTS <span>›</span> CONSTRUCTION</div><h2 id="sectionTitle">Construction Props</h2></div><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search props..." autocomplete="off"><kbd>/</kbd></label></div>
-            <div class="item-grid" id="itemGrid"></div>
-            <div class="browser-footer"><span id="itemSummary">12 items</span><span class="footer-tip"><kbd>CLICK</kbd> TO SPAWN <span>·</span> <kbd>ESC</kbd> TO CLOSE</span></div>
-          </div>
-        </div>
-        <footer class="menu-footer"><span><i class="footer-live"></i> SANDBOX SESSION</span><span>Built for happy accidents <b>✦</b></span></footer>
+      </div>
+      <div class="main-version">SANDBOX 26.12<br>LOCAL BUILD</div>
+    </section>
+
+    <section class="pause-menu" id="pauseMenu">
+      <div class="pause-card">
+        <h1>PAUSED</h1>
+        <button id="resumeGame">RESUME</button>
+        <button id="pauseSpawn">SPAWN MENU</button>
+        <button id="changeMap">CHANGE MAP</button>
+        <button id="changeSkin">CHANGE SKIN</button>
+        <button id="mainMenuBtn">MAIN MENU</button>
+        <button id="pauseQuit">QUIT</button>
       </div>
     </section>
-    <section class="help-modal" id="helpModal" aria-hidden="true"><div class="help-card"><button class="close-menu" id="closeHelp">×</button><span class="eyebrow">QUICK START</span><h2>It's your sandbox.</h2><p>Drop props into the yard, pick them up with your physics gun, and build whatever comes to mind.</p><div class="help-keys"><div><kbd>Q</kbd><span>Open spawn menu</span></div><div><kbd>CLICK</kbd><span>Spawn a prop / grab one</span></div><div><kbd>W A S D</kbd><span>Walk around</span></div><div><kbd>DRAG</kbd><span>Look around</span></div><div><kbd>1 2 3</kbd><span>Change tool</span></div></div><button class="got-it" id="gotIt">GOT IT <span>→</span></button></div></section>
-  </main>
-  <script src="game.js"></script>
+
+    <div class="hud" id="hud">
+      <div class="weapon-hud"><span id="ammoCount">30</span><small>/ 90</small><b id="weaponName">Pistol</b></div>
+      <div class="health-hud"><div class="cross">✚</div><b id="healthValue">100</b></div>
+      <div class="ammo-icon" id="ammoIcon">▰</div>
+      <div class="pickup" id="pickup"></div>
+      <div class="crosshair" id="crosshair"><i></i><i></i><i></i><i></i></div>
+      <div class="hotbar" id="hotbar">
+        <button data-slot="1" data-tool="crowbar"><kbd>1</kbd><span>⌐</span><small>CROWBAR</small></button>
+        <button data-slot="2" data-tool="pistol"><kbd>2</kbd><span>▰</span><small>PISTOL</small></button>
+        <button data-slot="3" data-tool="smg"><kbd>3</kbd><span>▥</span><small>SMG</small></button>
+        <button data-slot="4" data-tool="shotgun"><kbd>4</kbd><span>═</span><small>SHOTGUN</small></button>
+        <button data-slot="5" data-tool="physgun"><kbd>5</kbd><span>⌖</span><small>PHYSICS</small></button>
+        <button data-slot="6" data-tool="toolgun"><kbd>6</kbd><span>⌁</span><small>TOOL GUN</small></button>
+      </div>
+      <div class="location"><span></span><b id="mapLabel">gm_construct</b></div>
+      <button class="spawn-button" id="spawnButton"><kbd>Q</kbd> SPAWN MENU</button>
+    </div>
+
+    <section class="spawn-menu" id="spawnMenu">
+      <header><div class="spawn-title"><span>g</span><div><h1>SPAWN MENU</h1><p>Find. Spawn. Create.</p></div></div><button id="closeSpawn">×</button></header>
+      <nav class="spawn-tabs">
+        <button data-tab="props" class="active">▧ Props</button>
+        <button data-tab="entities">◉ Entities</button>
+        <button data-tab="tools">⌁ Tools</button>
+        <button data-tab="weapons">⚔ Weapons</button>
+        <button data-tab="favorites">☆ Favorites</button>
+      </nav>
+      <div class="spawn-content">
+        <aside id="categories"></aside>
+        <main><div class="browser-head"><div><small id="breadcrumb">SPAWNLISTS / CONSTRUCTION</small><h2 id="sectionTitle">Construction Props</h2></div><input id="search" type="search" placeholder="Search..." /></main><div class="item-grid" id="itemGrid"></div></main>
+      </div>
+    </section>
+
+    <section class="panel" id="panel">
+      <div class="panel-card">
+        <button class="panel-close">×</button><h1 id="panelTitle">Select Map</h1>
+        <div id="panelContent"></div>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="game.js"></script>
 </body>
 </html>
